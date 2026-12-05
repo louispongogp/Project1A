@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#343f91">
+  <title>EASTERN-TAMA-VOLTA ICT ASSERT-HUB</title>
+  <link rel="icon" type="image/png" href="assets/ecg-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="EASTERN-TAMA-VOLTA ICT ASSERT-HUB home">
+        <img class="brand-logo" src="assets/ecg-logo.png" alt="">
+        <span class="brand-copy"><strong>ICT ASSERT-HUB</strong><small>EASTERN · TAMA · VOLTA</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-page="assets"><span class="nav-icon">▣</span>Asset register<span class="nav-count" id="asset-nav-count">0</span></button>
+        <button class="nav-link" data-page="categories" data-admin-only><span class="nav-icon">▦</span>Categories</button>
+        <button class="nav-link" data-page="offices"><span class="nav-icon">⌂</span>Office</button>
+        <button class="nav-link" data-page="reports" data-reports-only><span class="nav-icon">▤</span>Regional reports</button>
+        <button class="nav-link" data-page="users" data-admin-only><span class="nav-icon">♙</span>User &amp; access</button>
+        <button class="nav-link" data-page="signup"><span class="nav-icon">＋</span>Sign up</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="support-card">
+          <div class="support-icon">?</div>
+          <strong>Need a hand?</strong>
+          <p>Contact your ICT team for help with devices and access.</p>
+          <a href="mailto:ict-support@example.com">Contact support <span>↗</span></a>
+        </div>
+        <div class="sidebar-footer"><span class="status-dot"></span> All systems operational</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="page-crumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="role-switcher"><span>DEMO AS</span><select id="user-switcher" aria-label="Switch demo user"></select></label>
+          <button class="avatar-button" id="profile-button" aria-label="Current user profile">JD</button>
+          <button class="secondary-button logout-button" data-action="logout">Sign out</button>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
