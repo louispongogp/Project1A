@@ -2,25 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#343f91">
-  <title>EASTERN-TAMA-VOLTA ICT ASSERT-HUB</title>
+  <meta name="description" content="Manage ICT assets, assignments, repairs, and locations across Eastern, Tema, and Volta.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>EASTERN-TEMA-VOLTA ICT ASSET-HUB</title>
   <link rel="icon" type="image/png" href="assets/ecg-logo.png">
+  <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="EASTERN-TAMA-VOLTA ICT ASSERT-HUB home">
+    <aside class="sidebar" id="app-sidebar">
+      <a class="brand" href="#" aria-label="EASTERN-TEMA-VOLTA ICT ASSET-HUB home">
         <img class="brand-logo" src="assets/ecg-logo.png" alt="">
-        <span class="brand-copy"><strong>ICT ASSERT-HUB</strong><small>EASTERN · TAMA · VOLTA</small></span>
+        <span class="brand-copy"><strong>ICT ASSET-HUB</strong><small>EASTERN · TEMA · VOLTA</small></span>
       </a>
       <div class="workspace-label">WORKSPACE</div>
       <nav class="main-nav" aria-label="Main navigation">
         <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
         <button class="nav-link" data-page="assets"><span class="nav-icon">▣</span>Asset register<span class="nav-count" id="asset-nav-count">0</span></button>
+        <button class="nav-link" data-page="all-assets-by-category"><span class="nav-icon asset-tree-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5.5 11h3.8L4.5 17h6v4h3v-4h6l-4.8-6h3.8L12 3Z"></path></svg></span>Asset-Tree</button>
+        <button class="nav-link" data-page="check-in" data-asset-management-only><span class="nav-icon">↙</span>Check in</button>
+        <button class="nav-link" data-page="check-out" data-asset-management-only><span class="nav-icon">↗</span>Check out</button>
         <button class="nav-link" data-page="categories" data-admin-only><span class="nav-icon">▦</span>Categories</button>
-        <button class="nav-link" data-page="offices"><span class="nav-icon">⌂</span>Office</button>
+        <button class="nav-link" data-page="offices"><span class="nav-icon">⌂</span>Offices</button>
         <button class="nav-link" data-page="reports" data-reports-only><span class="nav-icon">▤</span>Regional reports</button>
         <button class="nav-link" data-page="users" data-admin-only><span class="nav-icon">♙</span>User &amp; access</button>
         <button class="nav-link" data-page="signup"><span class="nav-icon">＋</span>Sign up</button>
@@ -35,12 +44,14 @@
         <div class="sidebar-footer"><span class="status-dot"></span> All systems operational</div>
       </div>
     </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" data-action="close-navigation" aria-label="Close navigation" tabindex="-1" hidden></button>
 
     <main class="main-area">
       <header class="topbar">
+        <button class="navigation-toggle" id="navigation-toggle" type="button" data-action="toggle-navigation" aria-label="Open navigation" aria-controls="app-sidebar" aria-expanded="false">☰</button>
         <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="page-crumb">Overview</strong></div>
         <div class="topbar-actions">
-          <label class="role-switcher"><span>DEMO AS</span><select id="user-switcher" aria-label="Switch demo user"></select></label>
+          <div class="role-switcher"><span id="current-user-role">Signed out</span></div>
           <button class="avatar-button" id="profile-button" aria-label="Current user profile">JD</button>
           <button class="secondary-button logout-button" data-action="logout">Sign out</button>
         </div>
@@ -50,6 +61,7 @@
   </div>
   <div id="modal-root"></div>
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="assets/app.bundle.js"></script>
 </body>
 </html>
