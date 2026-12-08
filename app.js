@@ -88,6 +88,7 @@ let regionalReportView = "summary";
 let userSearch = "";
 let toastTimer;
 let signupSubmitted = false;
+let passwordRecoveryActive = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
 
 function buildCatalogs(savedCatalogs, assets = [], users = []) {
   const districts = Object.fromEntries(regions.map((region) => [
@@ -828,9 +829,13 @@ function render() {
   const root = document.getElementById("page-content");
   document.body.classList.toggle("login-mode", !authenticated);
   if (!authenticated) {
-    root.innerHTML = approvalPending ? renderPendingApproval() : activePage === "signup" ? renderSignup() : renderLogin();
+    root.innerHTML = approvalPending ? renderPendingApproval()
+      : activePage === "signup" ? renderSignup()
+        : activePage === "reset-password" ? renderPasswordRecovery()
+          : renderLogin();
     const signupForm = document.getElementById("signup-form");
     const loginForm = document.getElementById("login-form");
+    const passwordRecoveryForm = document.getElementById("password-recovery-form");
     if (signupForm) {
       signupForm.addEventListener("submit", submitSignup);
       document.getElementById("signup-region").addEventListener("change", (event) => {
@@ -839,6 +844,7 @@ function render() {
       renderDistrictCheckboxes(document.getElementById("signup-districts"), "");
     }
     if (loginForm) loginForm.addEventListener("submit", submitLogin);
+    if (passwordRecoveryForm) passwordRecoveryForm.addEventListener("submit", submitPasswordRecovery);
     return;
   }
   if (activePage === "categories" && !hasRole("Administrator")) activePage = "overview";
@@ -911,6 +917,24 @@ function renderLogin() {
   </div>`;
 }
 
+function renderPasswordRecovery() {
+  return `<div class="login-page">
+    <section class="panel login-card">
+      <div class="login-brand">
+        <img class="login-logo" src="assets/ecg-logo.png" alt="Electricity Company of Ghana logo">
+        <div class="login-brand-copy"><strong>EASTERN-TEMA-VOLTA</strong><span>ICT ASSET-HUB</span></div>
+      </div>
+      <div class="login-heading"><h1>Set a new password</h1><p>Choose a new password for your account.</p></div>
+      ${authInitializationError ? `<div class="signup-auth-note" role="alert">${escapeHtml(authInitializationError)}</div>` : ""}
+      <form id="password-recovery-form" class="login-form">
+        <div class="field"><label for="recovery-password">New password</label><input id="recovery-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+        <div class="field"><label for="recovery-password-confirm">Confirm new password</label><input id="recovery-password-confirm" name="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter your new password"></div>
+        <button class="primary-button login-submit" type="submit">Update password</button>
+      </form>
+    </section>
+  </div>`;
+}
+
 async function submitLogin(event) {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
@@ -928,6 +952,42 @@ async function submitLogin(event) {
     await handleAuthenticatedSession(data.user);
   } catch (error) {
     authInitializationError = `Sign-in failed: ${error.message || "Please try again."}`;
+    render();
+  }
+}
+
+async function submitPasswordRecovery(event) {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const password = String(form.get("password") || "");
+  const confirmPassword = String(form.get("confirmPassword") || "");
+  if (password.length < 8) {
+    authInitializationError = "Your password must be at least 8 characters.";
+    render();
+    return;
+  }
+  if (password !== confirmPassword) {
+    authInitializationError = "The passwords do not match.";
+    render();
+    return;
+  }
+  try {
+    const { data, error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      authInitializationError = `Password could not be updated: ${error.message}`;
+      render();
+      return;
+    }
+    passwordRecoveryActive = false;
+    authInitializationError = "";
+    if (data.user) await handleAuthenticatedSession(data.user);
+    else {
+      activePage = "login";
+      authInitializationError = "Your password was updated. Sign in with your new password.";
+      render();
+    }
+  } catch (error) {
+    authInitializationError = `Password could not be updated: ${error.message || "Please try again."}`;
     render();
   }
 }
@@ -1021,9 +1081,18 @@ async function handleAuthenticatedSession(authUser) {
 
 async function initializeSupabaseAuth() {
   supabase.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      passwordRecoveryActive = true;
+      activePage = "reset-password";
+      authInitializationError = "";
+      render();
+      return;
+    }
     if (event === "SIGNED_OUT") {
       resetWorkspaceState();
       authInitializationError = "";
+      passwordRecoveryActive = false;
+      activePage = "login";
       render();
     }
   });
@@ -1034,6 +1103,11 @@ async function initializeSupabaseAuth() {
     return;
   }
   if (data.session) {
+    if (passwordRecoveryActive) {
+      activePage = "reset-password";
+      render();
+      return;
+    }
     await handleAuthenticatedSession(data.session.user);
     return;
   }
