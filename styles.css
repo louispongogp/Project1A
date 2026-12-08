@@ -55,6 +55,11 @@ body.login-mode .page-content { display: grid; width: 100%; max-width: none; min
 .google-button { display: flex; width: 100%; min-height: 37px; align-items: center; justify-content: center; gap: 10px; border: 1px solid #e3e8f0; border-radius: 7px; color: #4d5b73; background: #fff; font-size: 10px; font-weight: 600; }
 .google-button:hover { background: #fafbfe; }
 .google-mark { font: 800 17px Arial, sans-serif; color: #4285f4; text-shadow: -1px 1px #34a853, 1px -1px #ea4335; }
+.microsoft-mark { display: grid; width: 15px; height: 15px; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.microsoft-mark span:nth-child(1) { background: #f35325; }
+.microsoft-mark span:nth-child(2) { background: #81bc06; }
+.microsoft-mark span:nth-child(3) { background: #05a6f0; }
+.microsoft-mark span:nth-child(4) { background: #ffba08; }
 .login-signup { margin: 20px 0 0; color: #78849a; text-align: center; font-size: 10px; }
 .login-signup .login-link { font-weight: 600; }
 .demo-access { display: grid; gap: 9px; margin-top: 20px; padding: 12px; border: 1px solid #e2e8ff; border-radius: 8px; color: #78849a; background: #f5f7ff; text-align: center; font-size: 9px; line-height: 1.5; }

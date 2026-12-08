@@ -22,6 +22,8 @@ The original migrations through `20261205009000_prepaid_vendor_assets.sql` were 
 
 The initial administrator for the selected project has been bootstrapped. For a different project, create the administrator account and apply the SQL below in the Supabase SQL Editor. Subsequent approvals and role changes are available in **User & access**. Assign regions and districts to existing assets before assigning scoped support roles; scoped support accounts cannot see assets without matching assignments.
 
+Microsoft sign-in uses Supabase's Azure provider and requests the `email` scope. To enable it, register a web application in Microsoft Entra ID, set its redirect URI to `https://vbwhbvwsujprzvkvhotk.supabase.co/auth/v1/callback`, then enter its client ID and client secret in Supabase Authentication → Sign In / Providers → Azure. Keep the client secret in Supabase only; never commit it. The provider's supported account types determine which Microsoft accounts can sign in. First-time accounts still require administrator approval and role assignment.
+
 Set the project URL and publishable key in `supabase-config.js`. This is a browser-visible key and is safe to expose only when row-level security is enabled and correctly configured. Never put a database password or a `service_role` key in the browser app.
 
 After creating your administrator account through Supabase Auth, replace `admin@example.com` below with its email, then activate and promote that profile from the SQL Editor:

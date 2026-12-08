@@ -911,6 +911,7 @@ function renderLogin() {
       <button class="login-link forgot-link" data-action="forgot-password">Forgot password?</button>
       <div class="login-divider"><span>or</span></div>
       <button class="google-button" data-action="google-login"><span class="google-mark">G</span>Continue with Google</button>
+      <button class="google-button" data-action="microsoft-login"><span class="microsoft-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>Continue with Microsoft</button>
       <p class="login-signup">Don't have an account? <button class="login-link" data-page="signup">Create one</button></p>
       ${signupSubmitted ? `<div class="signup-success"><strong>Request submitted</strong><span>Check your email if confirmation is required. After confirmation, an administrator must approve your account and assign a role.</span></div>` : ""}
     </section>
@@ -3127,6 +3128,15 @@ document.addEventListener("click", (event) => {
     supabase.auth.signInWithOAuth({ provider: "google" })
       .then(({ error }) => { if (error) showToast(`Google sign-in failed: ${error.message}`, true); })
       .catch((error) => showToast(`Google sign-in failed: ${error.message || "Please try again."}`, true));
+    return;
+  }
+  if (action === "microsoft-login") {
+    supabase.auth.signInWithOAuth({
+      provider: "azure",
+      options: { scopes: "email" }
+    })
+      .then(({ error }) => { if (error) showToast(`Microsoft sign-in failed: ${error.message}`, true); })
+      .catch((error) => showToast(`Microsoft sign-in failed: ${error.message || "Please try again."}`, true));
     return;
   }
   if (action === "toggle-password") {
